@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTORE Magazine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- READING PROGRESS -->
+  <div id="progress-bar"></div>
+
+  <!-- DARK MODE TOGGLE -->
+  <button id="theme-toggle">🌙 Dark</button>
+
+  <!-- BACK TO TOP -->
+  <button id="back-to-top" title="Back to top">↑</button>
+
+  <!-- TOAST -->
+  <div id="toast"></div>
+
+  <!-- COOKIE BANNER -->
+  <div id="cookie-banner" class="cookie-banner">
+    <p>🍪 We use cookies to improve your reading experience. <a href="#">Learn more</a></p>
+    <div class="cookie-actions">
+      <button class="btn btn-outline" onclick="dismissCookie()">Decline</button>
+      <button class="btn" onclick="acceptCookie()">Accept All</button>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span>📅 June 2025 &nbsp;|&nbsp; Issue #12</span>
+    <span>Follow us: <a href="#">Instagram</a> &nbsp; <a href="#">Twitter</a></span>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">INTORE</div>
+    <p class="tagline">Culture · Lifestyle · Innovation · Art</p>
+    <nav id="main-nav">
+      <a href="#cover" data-section="cover">Home</a>
+      <a href="#featured" data-section="featured">Featured</a>
+      <a href="#articles" data-section="articles">Articles</a>
+      <a href="#gallery" data-section="gallery">Gallery</a>
+      <a href="#subscribe" data-section="subscribe">Subscribe</a>
+      <a href="#contact" data-section="contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- COVER / HERO -->
+  <section id="cover" class="hero">
+    <div class="hero-overlay" id="hero-overlay">
+      <span class="issue-label">JUNE 2025 · ISSUE 12</span>
+      <h1>The Future<br/>Belongs to<br/>the Bold</h1>
+      <p>Exploring the minds reshaping culture, technology, and human connection in the modern age.</p>
+      <a href="#featured" class="btn">Read This Issue</a>
+    </div>
+  </section>
+
+  <!-- BREAKING TICKER -->
+  <div class="ticker">
+    <span class="ticker-label">TRENDING</span>
+    <div class="ticker-track">
+      <span>The Rise of Afro-Futurism &nbsp;·&nbsp; Women Redefining Tech &nbsp;·&nbsp; Street Art Goes Global &nbsp;·&nbsp; The New Wellness Economy &nbsp;·&nbsp; Gen Z and the Future of Work &nbsp;·&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- FEATURED STORY -->
+  <section id="featured" class="featured">
+    <div class="section-label">COVER STORY</div>
+    <div class="featured-grid">
+      <div class="featured-image">
+        <div class="img-placeholder cover-img">
+          <span>📸 Cover Photo</span>
+        </div>
+      </div>
+      <div class="featured-content">
+        <span class="category-tag">Innovation</span>
+        <h2>Bold Minds: The Innovators Changing Everything</h2>
+        <p class="byline">By <strong>Amara Nwosu</strong> &nbsp;·&nbsp; 12 min read</p>
+        <p>From Lagos to London, a new generation of thinkers is dismantling old systems and building something entirely their own. We sat down with five visionaries who refused to wait for permission.</p>
+        <p>"The world doesn't need more followers," says 28-year-old engineer Kofi Mensah. "It needs people willing to be wrong in public." His startup has already disrupted three industries — and he's just getting started.</p>
+        <a href="#" class="btn btn-outline">Read Full Story →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES GRID -->
+  <section id="articles" class="articles">
+    <div class="section-label">THIS ISSUE</div>
+    <h2 class="section-title">Stories Worth Your Time</h2>
+
+    <!-- SEARCH BAR -->
+    <div class="search-wrap">
+      <input type="text" id="article-search" placeholder="🔍  Search articles..." oninput="filterArticles()" />
+    </div>
+
+    <!-- FILTER TABS -->
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter(this,'all')">All</button>
+      <button class="filter-btn" data-filter="Art & Culture" onclick="setFilter(this,'Art &amp; Culture')">Art & Culture</button>
+      <button class="filter-btn" data-filter="Technology" onclick="setFilter(this,'Technology')">Technology</button>
+      <button class="filter-btn" data-filter="Wellness" onclick="setFilter(this,'Wellness')">Wellness</button>
+      <button class="filter-btn" data-filter="Music" onclick="setFilter(this,'Music')">Music</button>
+      <button class="filter-btn" data-filter="Fashion" onclick="setFilter(this,'Fashion')">Fashion</button>
+      <button class="filter-btn" data-filter="Society" onclick="setFilter(this,'Society')">Society</button>
+    </div>
+
+    <div id="no-results" class="no-results" style="display:none">No articles found. Try a different search.</div>
+
+    <div class="articles-grid">
+
+      <article class="card" data-category="Art &amp; Culture" data-title="When Street Art Became Fine Art">
+        <div class="card-img img-placeholder art1"><span>🎨</span></div>
+        <div class="card-body">
+          <span class="category-tag">Art & Culture</span>
+          <h3>When Street Art Became Fine Art</h3>
+          <p>How muralists from Nairobi to New York are commanding gallery walls and auction houses.</p>
+          <p class="byline">By <strong>Léa Fontaine</strong> · 8 min</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="Technology" data-title="AI Didn't Kill Creativity — It Amplified It">
+        <div class="card-img img-placeholder art2"><span>💻</span></div>
+        <div class="card-body">
+          <span class="category-tag">Technology</span>
+          <h3>AI Didn't Kill Creativity — It Amplified It</h3>
+          <p>Designers, musicians, and writers share how artificial intelligence became their most unexpected collaborator.</p>
+          <p class="byline">By <strong>James Okafor</strong> · 10 min</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="Wellness" data-title="The Quiet Revolution of Slow Living">
+        <div class="card-img img-placeholder art3"><span>🌿</span></div>
+        <div class="card-body">
+          <span class="category-tag">Wellness</span>
+          <h3>The Quiet Revolution of Slow Living</h3>
+          <p>In a world obsessed with hustle, a growing movement is choosing stillness — and thriving.</p>
+          <p class="byline">By <strong>Sana Mirza</strong> · 6 min</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="Music" data-title="Afrobeats: The Sound That Conquered the World">
+        <div class="card-img img-placeholder art4"><span>🎵</span></div>
+        <div class="card-body">
+          <span class="category-tag">Music</span>
+          <h3>Afrobeats: The Sound That Conquered the World</h3>
+          <p>A deep dive into how a genre born in West Africa became the planet's most-streamed sound.</p>
+          <p class="byline">By <strong>Tunde Adeyemi</strong> · 9 min</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="Fashion" data-title="Dressing for the Self: The End of Trend Culture">
+        <div class="card-img img-placeholder art5"><span>👗</span></div>
+        <div class="card-body">
+          <span class="category-tag">Fashion</span>
+          <h3>Dressing for the Self: The End of Trend Culture</h3>
+          <p>Personal style is back — and it has nothing to do with what's on the runway.</p>
+          <p class="byline">By <strong>Chiara Russo</strong> · 7 min</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="Society" data-title="The Cities Reinventing Themselves">
+        <div class="card-img img-placeholder art6"><span>🌍</span></div>
+        <div class="card-body">
+          <span class="category-tag">Society</span>
+          <h3>The Cities Reinventing Themselves</h3>
+          <p>From Kigali to Medellín, urban transformation is proving that change is always possible.</p>
+          <p class="byline">By <strong>Yuki Tanaka</strong> · 11 min</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- QUOTE PULLOUT -->
+  <section class="pullquote">
+    <blockquote>
+      "The most radical thing you can do in a noisy world is create something that actually matters."
+      <cite>— Amara Nwosu, INTORE Issue #12</cite>
+    </blockquote>
+  </section>
+
+  <!-- EDITOR'S PICK -->
+  <section class="editors-pick">
+    <div class="section-label">EDITOR'S PICK</div>
+    <div class="pick-grid">
+      <div class="pick-text">
+        <span class="category-tag">Long Read</span>
+        <h2>The Architecture of Belonging</h2>
+        <p>What does it mean to feel at home in a world that keeps changing? Our editor-in-chief reflects on identity, place, and the spaces we build for ourselves — literally and figuratively.</p>
+        <p class="byline">By <strong>Isabelle Moreau</strong>, Editor-in-Chief · 15 min read</p>
+        <a href="#" class="btn">Read the Essay →</a>
+      </div>
+      <div class="pick-image img-placeholder pick-img"><span>✍️ Editor's Essay</span></div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section class="stats-strip">
+    <div class="stat-item"><h3 data-count="50000" data-suffix="+">0</h3><p>Monthly Readers</p></div>
+    <div class="stat-item"><h3 data-count="12" data-suffix="">0</h3><p>Issues Published</p></div>
+    <div class="stat-item"><h3 data-count="48" data-suffix="+">0</h3><p>Contributors</p></div>
+    <div class="stat-item"><h3 data-count="30" data-suffix="+">0</h3><p>Countries Reached</p></div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="gallery">
+    <div class="section-label">PHOTO ESSAY</div>
+    <h2 class="section-title">Faces of a Generation</h2>
+    <p class="gallery-sub">Portraits from our June shoot — 12 people, 12 stories, one world.</p>
+    <div class="gallery-grid">
+      <div class="g-item img-placeholder g1" onclick="openLightbox('Kofi Mensah','Innovator & Engineer, Lagos','g1')"><span>👤</span><div class="g-caption">Kofi Mensah</div></div>
+      <div class="g-item img-placeholder g2" onclick="openLightbox('Amara Nwosu','Writer & Editor, London','g2')"><span>👤</span><div class="g-caption">Amara Nwosu</div></div>
+      <div class="g-item img-placeholder g3" onclick="openLightbox('Léa Fontaine','Art Critic, Paris','g3')"><span>👤</span><div class="g-caption">Léa Fontaine</div></div>
+      <div class="g-item img-placeholder g4" onclick="openLightbox('Tunde Adeyemi','Music Producer, Abuja','g4')"><span>👤</span><div class="g-caption">Tunde Adeyemi</div></div>
+      <div class="g-item img-placeholder g5" onclick="openLightbox('Sana Mirza','Wellness Coach, Dubai','g5')"><span>👤</span><div class="g-caption">Sana Mirza</div></div>
+      <div class="g-item img-placeholder g6" onclick="openLightbox('Yuki Tanaka','Urban Planner, Tokyo','g6')"><span>👤</span><div class="g-caption">Yuki Tanaka</div></div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-card" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+      <div class="lightbox-img img-placeholder g1" id="lb-img"><span>👤</span></div>
+      <div class="lightbox-info">
+        <h3 id="lb-name"></h3>
+        <p id="lb-role"></p>
+        <p class="lb-quote">"The world is shaped by those who dare to imagine it differently."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBSCRIBE -->
+  <section id="subscribe" class="subscribe">
+    <div class="subscribe-inner">
+      <h2>Never Miss an Issue</h2>
+      <p>Join 50,000+ readers who get INTORE delivered to their inbox every month.</p>
+      <form class="sub-form" onsubmit="handleSubscribe(event)">
+        <input type="email" placeholder="Your email address" required />
+        <button type="submit" class="btn">Subscribe Free</button>
+      </form>
+      <p class="sub-note">No spam. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="section-label">GET IN TOUCH</div>
+    <h2 class="section-title">Contact INTORE</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>📧 <strong>Editorial:</strong> editorial@intore.com</p>
+        <p>📢 <strong>Advertising:</strong> ads@intore.com</p>
+        <p>🤝 <strong>Partnerships:</strong> partners@intore.com</p>
+        <p>📍 <strong>HQ:</strong> 14 Rue de la Presse, Paris · 75001</p>
+        <p>📞 <strong>Phone:</strong> +33 1 23 45 67 89</p>
+      </div>
+      <form class="contact-form" onsubmit="handleContact(event)">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <select>
+          <option value="">Subject</option>
+          <option>Editorial Pitch</option>
+          <option>Advertising</option>
+          <option>Partnership</option>
+          <option>General Inquiry</option>
+        </select>
+        <textarea placeholder="Your message..." rows="5" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">INTORE</div>
+        <p>Culture · Lifestyle · Innovation · Art</p>
+      </div>
+      <div class="footer-links">
+        <h4>Magazine</h4>
+        <a href="#">Current Issue</a>
+        <a href="#">Archive</a>
+        <a href="#">Subscribe</a>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Advertise</a>
+      </div>
+      <div class="footer-links">
+        <h4>Follow</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter / X</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 INTORE Magazine. All rights reserved. &nbsp;|&nbsp; <a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
